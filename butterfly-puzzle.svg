@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="piece" x1="18" y1="15" x2="85" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#d8e8f4"/><stop offset="1" stop-color="#a8c7dd"/></linearGradient>
+    <linearGradient id="wing" x1="26" y1="26" x2="70" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcd94"/><stop offset=".5" stop-color="#eaa1c2"/><stop offset="1" stop-color="#b6a5df"/></linearGradient>
+  </defs>
+  <path d="M16 20H36C33 17 33 13 35 10C40 3 53 7 53 15C53 17 52 19 51 20H78C81 20 83 22 83 25V41C86 38 90 38 93 40C100 45 97 58 89 58C87 58 85 57 83 56V80C83 83 81 85 78 85H58C61 88 61 92 59 95C54 102 41 99 41 91C41 89 42 87 43 85H16C13 85 11 83 11 80V60C14 63 18 63 21 61C28 56 25 43 17 43C15 43 13 44 11 45V25C11 22 13 20 16 20Z" fill="url(#piece)" stroke="#577d99" stroke-width="2.2" stroke-linejoin="round"/>
+  <g stroke="#815f87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49 53C38 28 21 27 24 42C26 52 36 59 47 58C28 53 26 68 35 73C43 77 49 64 50 59Z" fill="url(#wing)"/>
+    <path d="M51 53C62 28 79 27 76 42C74 52 64 59 53 58C72 53 74 68 65 73C57 77 51 64 50 59Z" fill="url(#wing)"/>
+    <path d="M48 49Q43 39 40 41M52 49Q57 39 60 41"/>
+    <path d="M50 50C46 50 46 67 50 69C54 67 54 50 50 50Z" fill="#b58dba"/>
+  </g>
+  <path d="M29 37Q35 34 42 47M71 37Q65 34 58 47M34 65Q39 61 44 62M66 65Q61 61 56 62" stroke="#fff4dd" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="50" cy="49" r="4" fill="#f7d3ae" stroke="#815f87" stroke-width="1.3"/>
+</svg>
