@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172020">
+  <meta name="description" content="Search 1,001 lens entries for Fujifilm GFX. Compare full-sensor, panorama and square coverage, with original notes and references.">
+  <title>GFX Lens Atlas — Find your next adapted lens</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/lenses.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to lenses</a>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="GFX Lens Atlas home"><span class="mark" aria-hidden="true">◉</span> GFX <span>Lens Atlas</span></a>
+    <nav aria-label="Main"><button id="about-button" class="text-button">About the data</button><a href="https://github.com/toastmalone666/gfx-lens-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy"><p class="eyebrow">A field guide to adapted glass</p><h1 id="page-title">A bigger sensor.<br>A wider lens library.</h1><p class="intro">Find lenses worth exploring on your Fujifilm GFX. Search the community’s coverage reports, then check the corners.</p><p class="hero-meta"><strong>1,001</strong> lens entries <span aria-hidden="true">/</span> three crop formats <span aria-hidden="true">/</span> open-source app</p></div>
+      <div class="sensor-art" aria-hidden="true"><div class="sensor-top">44 × 33 mm <span>GFX</span></div><div class="sensor-frame"><div class="sensor-grid"></div><div class="frame-square"></div><div class="frame-pano"></div><span class="frame-label">4:3</span></div><div class="sensor-bottom"><span>Full sensor</span><span>Panorama</span><span>Square</span></div></div>
+    </section>
+    <section class="finder" aria-label="Lens finder">
+      <div class="search-row"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search lenses and notes</span><input id="search" type="search" placeholder="Search lens, maker, mount, or notes…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><button id="shortlist-toggle" class="secondary-button" aria-pressed="false">Saved <span id="saved-count">0</span></button></div>
+      <div class="finder-body">
+        <aside class="filters" aria-label="Filter lenses">
+          <div class="filter-heading"><h2>Refine your search</h2><button id="reset" class="text-button">Reset</button></div>
+          <fieldset class="crop-picker"><legend>What are you shooting?</legend><div class="crop-options"><label><input type="radio" name="crop" value="full" checked><span><i class="crop-icon full"></i>4:3<small>Full sensor</small></span></label><label><input type="radio" name="crop" value="pano"><span><i class="crop-icon pano"></i>Panorama<small>1:3 / 24:65</small></span></label><label><input type="radio" name="crop" value="square"><span><i class="crop-icon square"></i>1:1<small>Square</small></span></label></div></fieldset>
+          <label class="field">Coverage<select id="coverage"><option value="">Any coverage</option><option value="good">Good</option><option value="usable">Good or soft vignette / smear</option><option value="soft">Soft vignette / smear</option><option value="limited">Limited zoom range</option><option value="hard">Hard vignette</option><option value="unknown">Unrated</option></select></label>
+          <label class="field">Maker<select id="brand"><option value="">All makers</option></select></label>
+          <label class="field">Lens type<select id="type"><option value="">All lens types</option></select></label>
+          <label class="field">Optical format<select id="kind"><option value="">Primes, zooms & groups</option><option>Prime</option><option>Zoom</option><option>Grouped / multi-focal</option></select></label>
+          <label class="field">Mount mentioned<select id="mount"><option value="">Any / unspecified</option></select></label>
+          <fieldset class="focal-filter"><legend>Physical focal length <span>mm</span></legend><div><label><span class="sr-only">Minimum focal length</span><input id="min" type="number" min="0" max="2000" step="any" placeholder="From"></label><span aria-hidden="true">to</span><label><span class="sr-only">Maximum focal length</span><input id="max" type="number" min="0" max="2000" step="any" placeholder="To"></label></div><p>Zoom ranges that overlap are included.</p></fieldset>
+          <label class="field">Setup<select id="setup"><option value="direct">Lens on GFX</option><option value="reducer">0.71× focal reducer references</option><option value="all">Both sections</option></select></label>
+          <p class="filter-note">Coverage describes the image on the sensor. Check the notes for adapter, focus-distance and lens-version caveats.</p>
+        </aside>
+        <div class="results-panel" id="results" tabindex="-1">
+          <div class="results-top"><div><h2 id="result-count" aria-live="polite">Loading lenses…</h2><p id="result-context">Coverage shown for the full 4:3 sensor</p></div><label class="sort-label"><span class="sr-only">Sort lenses</span><select id="sort"><option value="focal">Focal length</option><option value="brand">Maker A–Z</option><option value="coverage">Coverage first</option></select></label></div>
+          <div class="legend" aria-label="Coverage legend"><span class="good">Good</span><span class="soft">Soft vignette / smear</span><span class="limited">Limited range</span><span class="hard">Hard vignette</span><span class="unknown">Unrated</span></div>
+          <p id="filter-error" class="error" hidden></p>
+          <div id="lens-grid" class="lens-grid"></div>
+          <div id="empty" class="empty" hidden><span aria-hidden="true">◎</span><h3>No lenses found.</h3><p>Try fewer words or a wider focal-length range.</p><button id="empty-reset" class="primary-button">Clear filters</button></div>
+          <button id="load-more" class="load-more secondary-button" hidden>Show more lenses</button>
+          <noscript>This app needs JavaScript. You can also browse the <a href="data/lenses.json">complete lens dataset</a>.</noscript>
+        </div>
+      </div>
+    </section>
+    <footer><p>Coverage research © Christian Schnalzger, 2026, with community reports. <button id="credit-button" class="text-button">Source & interpretation</button></p><p><a href="https://github.com/toastmalone666/gfx-lens-atlas/issues/new/choose" target="_blank" rel="noopener noreferrer">Suggest a correction</a><span aria-hidden="true">·</span><a href="data/lenses.json" download>Download data</a><span aria-hidden="true">·</span>Independent project</p></footer>
+  </main>
+  <div id="compare-dock" class="compare-dock" hidden><span id="compare-count"></span><button id="compare-open" class="primary-button">Compare lenses</button><button id="compare-clear" class="text-button">Clear</button></div>
+  <dialog id="lens-dialog" aria-labelledby="lens-dialog-title"><div id="lens-dialog-content"></div></dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-head"><h2 id="compare-title">Side by side</h2><button class="close-button" data-close aria-label="Close comparison">×</button></div><div id="compare-content"></div></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-head"><p class="eyebrow">Read the corners, read the notes</p><button class="close-button" data-close aria-label="Close about">×</button></div><h2 id="about-title">A searchable home for a remarkable spreadsheet.</h2><p>This app adapts <em>Coverage of Full Frame and Other Lenses on Larger-Than-Full-Frame Formats</em>, compiled by <a href="https://christianschnalzger.de" target="_blank" rel="noopener noreferrer">Christian Schnalzger</a>, © 2026, with reports from the lens community. The original workbook remains the source of the ratings and notes.</p><p><a href="https://drive.google.com/drive/folders/1aJ5F8XM6t5AK4bydthcDoiwhsh5CUx3N" target="_blank" rel="noopener noreferrer">Compiler’s reference tables</a></p><h3>What the ratings mean</h3><dl class="about-legend"><dt class="badge good">Good</dt><dd>No hard vignette, no or little smear, and correctable soft vignette.</dd><dt class="badge soft">Soft vignette / smear</dt><dd>Strong soft vignette or edge smear. Read the report.</dd><dt class="badge limited">Limited zoom range</dt><dd>Full coverage only in part of the zoom range.</dd><dt class="badge hard">Hard vignette</dt><dd>Prominent hard vignette. Extra cropping may be necessary.</dd><dt class="badge unknown">Unrated</dt><dd>No color rating in the source. This does not imply usable coverage.</dd></dl><h3>How to use this guide</h3><p>Pick your crop first. Ratings come from the source’s cell colors; notes may qualify or disagree with them. “Good” can depend on aperture, focus distance, version, or modification. A circular fisheye can also carry a good rating. Image coverage alone does not establish physical mount compatibility, infinity focus, autofocus, or adapter availability.</p><p>The source groups 1:3 and 24:65 panorama coverage in one column. The app preserves that grouping rather than claiming separate tests. Maker and mount filters are extracted from lens names and are navigation aids. Blank mounts remain unspecified.</p><p>The extra 56 entries in the 0.71× focal-reducer section are reference combinations, with coverage left unrated. Their numeric columns are not coverage reports.</p><h3>Credit, rights & contributions</h3><p>The compiler asks readers to support his work via PayPal at <strong>christianschnalzger at web.de</strong>. The application code is MIT licensed. The source compilation retains its existing rights; no open-data license was supplied. This project is independent and is not endorsed by Fujifilm or the compiler.</p><p>Imported 2 December 2026. The workbook does not provide a reliable last-updated date. Original notes, spelling and reference links are retained; external references have not been independently verified. Numeric “o” characters in focal lengths and aperture labels are displayed as zeroes. Every entry includes its source row.</p><p><a href="https://github.com/toastmalone666/gfx-lens-atlas" target="_blank" rel="noopener noreferrer">Source code & contribution guide</a></p></dialog>
+</body>
+</html>

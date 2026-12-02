@@ -1,0 +1,32 @@
+name: Lens observation or correction
+description: Share a specific GFX coverage report or correct an entry.
+title: "Lens report: "
+body:
+  - type: input
+    id: lens
+    attributes:
+      label: Exact lens and source row
+      description: Include the version, mount, and app link or source row.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and test conditions
+      description: GFX body, adapter, aperture, focus distance, crop, zoom setting, and modifications.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you observe?
+      description: Distinguish hard vignette, soft vignette and corner smear. Note uncertainty or variation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sample images or public reference
+      description: Share images you have the right to post, preferably showing the uncropped frame and corners.
+    validations:
+      required: true
