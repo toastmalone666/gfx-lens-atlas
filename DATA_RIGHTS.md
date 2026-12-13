@@ -22,7 +22,9 @@ The compiler asks readers to support the work via PayPal at
 context. No donation or other payment has been made by the application.
 
 Original wording, reference URLs, source row numbers and nonempty cells are
-retained in the JSON. Some references contain apparent typographical errors;
-links are not silently repaired or represented as independently verified.
+retained in the JSON's notes and source cells. The clickable reference list
+corrects apparent letter "o" substitutions for zero in chan.nds.hk blog post
+IDs. These corrections are inferred, not independently verified. Other
+references may still contain typographical errors.
 
 For attribution corrections or removal requests, open a repository issue.

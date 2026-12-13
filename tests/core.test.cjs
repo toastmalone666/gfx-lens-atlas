@@ -57,3 +57,20 @@ test('JSON and browser data stay identical', () => {
   const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(require.resolve('../data/lenses.js'), 'utf8'), sandbox);
   assert.equal(JSON.stringify(sandbox.window.GFX_DATA), JSON.stringify({ meta, lenses }));
 });
+test('chan blog reference IDs correct source o substitutions while preserving original notes', () => {
+  let corrected = 0;
+  for (const lens of lenses) {
+    const sourceLinks = lens.notes.match(/chan\.nds\.hk\/blog\/\?p=[0-9o]+/gi) || [];
+    for (const source of sourceLinks.filter(link => /o/i.test(link.split('?p=')[1]))) {
+      const expected = source.replace(/(\?p=)([0-9o]+)/i, (_, prefix, id) => prefix + id.replace(/o/gi, '0'));
+      assert.ok(lens.links.includes(expected), `${lens.id}: missing ${expected}`);
+      assert.ok(!lens.links.includes(source), `${lens.id}: uncorrected ${source}`);
+      assert.ok(Object.values(lens.sourceCells).some(cell => cell.includes(source)), `${lens.id}: source not retained`);
+      corrected++;
+    }
+    for (const link of lens.links) {
+      assert.doesNotMatch(link, /chan\.nds\.hk\/blog\/\?p=[0-9o]*o/i);
+    }
+  }
+  assert.equal(corrected, 40);
+});
